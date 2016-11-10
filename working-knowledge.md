@@ -14,3 +14,9 @@
 		});
 	  }
     }
+
+# youtube
+
+placeholder image url: 
+
+`<img src="http://img.youtube.com/vi/@(Model.YouTubeId)/maxresdefault.jpg"/>`
