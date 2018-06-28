@@ -1,4 +1,5 @@
-# in master html
+# setup
+## 1. Master Layout config
 ```javascript		
 <script>
 (function () {
@@ -17,6 +18,40 @@
 })();
 </script>
 ```
+
+## 2. sw.js setup
+```javascript		
+var CACHE_NAME = 'whitesite-cache-v1';
+var CACHED_URLS = [
+		'/content/css/style.css'
+    ];
+
+self.addEventListener('install', function (event) {
+	event.waitUntil(
+		caches.open(CACHE_NAME).then(function (cache) {
+			return cache.addAll(CACHED_URLS);
+		})
+	);
+});
+
+.....
+
+self.addEventListener('activate', function (event) {
+	event.waitUntil(
+		caches.keys().then(function (cacheNames) {
+			return Promise.all(
+				cacheNames.map(function (cacheName) {
+					console.log(cacheName);
+					if (CACHE_NAME !== cacheName && cacheName.startsWith('whitesite-cache')) {
+						return caches.delete(cacheName);
+					}
+				})
+			);
+		})
+	);
+});
+```
+
 # Fetching Patterns
 ## 1. Cache only
 ```javascript
