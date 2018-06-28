@@ -17,7 +17,7 @@
 })();
 </script>
 ```
-#Fetching Patterns
+# Fetching Patterns
 ## 1. Cache only
 ```javascript
 self.addEventListener("fetch", function(event) {
