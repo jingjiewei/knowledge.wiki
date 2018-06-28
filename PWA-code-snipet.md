@@ -1,5 +1,6 @@
 in master html
-`		<script>
+```javascript		
+<script>
 			(function() {
 				'use strict';
 				if (!('serviceWorker' in navigator)) {
@@ -14,4 +15,5 @@ in master html
 						console.log('Registration failed:', error);
 					});
 			})();
-		</script>`
+		</script>
+```
